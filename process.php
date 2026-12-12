@@ -7,13 +7,9 @@
 </head>
 
 <body>
-
     <div class="container">
 
-        <h1>Registration Successful</h1>
-
         <?php
-
         if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $name = htmlspecialchars($_POST["name"]);
@@ -23,33 +19,35 @@
             $gender = htmlspecialchars($_POST["gender"]);
             $course = htmlspecialchars($_POST["course"]);
             $address = htmlspecialchars($_POST["address"]);
+        ?>
 
-            echo "<div class='result'>";
+            <h1>Registration Successful</h1>
 
-            echo "<h2>Submitted Details</h2>";
+            <div class="result">
+                <h2>Submitted Details</h2>
 
-            echo "<p><b>Name:</b> $name</p>";
-            echo "<p><b>Email:</b> $email</p>";
-            echo "<p><b>Phone:</b> $phone</p>";
-            echo "<p><b>Date of Birth:</b> $dob</p>";
-            echo "<p><b>Gender:</b> $gender</p>";
-            echo "<p><b>Course:</b> $course</p>";
-            echo "<p><b>Address:</b> $address</p>";
+                <p><b>Name:</b> <?php echo $name; ?></p>
+                <p><b>Email:</b> <?php echo $email; ?></p>
+                <p><b>Phone:</b> <?php echo $phone; ?></p>
+                <p><b>Date of Birth:</b> <?php echo $dob; ?></p>
+                <p><b>Gender:</b> <?php echo $gender; ?></p>
+                <p><b>Course:</b> <?php echo $course; ?></p>
+                <p><b>Address:</b> <?php echo $address; ?></p>
+            </div>
 
-            echo "</div>";
-
+        <?php
         } else {
+        ?>
 
-            echo "<p>Please submit the registration form first.</p>";
+            <h1>Please submit the registration form first.</h1>
 
+        <?php
         }
-
         ?>
 
         <br>
         <a href="index.html">Back to Registration Form</a>
 
     </div>
-
 </body>
 </html>
